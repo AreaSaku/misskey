@@ -168,6 +168,14 @@ onMounted(() => {
 		return itemData;
 	});
 
+	lightbox.on('beforeOpen', () => {
+		const pswp = lightbox?.pswp;
+		if (pswp && !prefer.s.animation) {
+			pswp.options.showHideAnimationType = 'none';
+			pswp.options.zoomAnimationDuration = 0;
+		}
+	});
+
 	lightbox.on('uiRegister', () => {
 		lightbox?.pswp?.ui?.registerElement({
 			name: 'altText',
